@@ -13,7 +13,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test:ci": "twd-cli run"
+    "test:ci": "CI=true twd-cli run",
+    "coverage": "nyc report --reporter=text",
+    "coverage:html": "nyc report --reporter=html"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438",
@@ -32,11 +34,13 @@
     "globals": "17.15.1",
     "json-server": "0.17.4",
     "npm-run-all2": "9.1.0",
+    "nyc": "18.0.0",
     "twd-cli": "1.16.0",
     "twd-js": "1.19.0",
     "twd-lint": "1.0.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
-    "vite": "8.4.6"
+    "vite": "8.4.6",
+    "vite-plugin-istanbul": "9.0.1"
   }
 }

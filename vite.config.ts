@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { twd } from 'twd-js/vite-plugin'
 import { defineConfig } from 'vite'
+import istanbul from 'vite-plugin-istanbul'
 
 export default defineConfig({
   plugins: [
@@ -10,6 +11,13 @@ export default defineConfig({
       search: true,
       pace: true,
       mockRules: true,
+    }),
+    // Counts which lines run. Only with CI=true, because it slows the app down.
+    istanbul({
+      include: 'src/**/*',
+      exclude: ['src/twd-tests/**'],
+      extension: ['.ts', '.tsx'],
+      requireEnv: !process.env.CI,
     }),
   ],
   server: {

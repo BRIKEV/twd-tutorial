@@ -68,4 +68,26 @@ describe('New order', () => {
       expect(twd.getRequestCount('createOrder')).to.equal(1)
     })
   })
+
+  it('keeps the form when the order cannot be saved', async () => {
+    await twd.mockRequest('createOrder', {
+      method: 'POST',
+      url: '/api/orders',
+      status: 500,
+      response: { message: 'Something went wrong' },
+    })
+    await twd.visit('/orders/new')
+
+    const customer = await screenDom.findByLabelText('Customer')
+    await userEvent.type(customer, 'Ada Lovelace')
+    await userEvent.click(await screenDom.findByRole('button', { name: 'Create order' }))
+
+    twd.should(
+      await screenDom.findByRole('alert'),
+      'have.text',
+      'We could not save the order. Try again.',
+    )
+    twd.should(customer, 'have.value', 'Ada Lovelace')
+    twd.should(await screenDom.findByRole('button', { name: 'Create order' }), 'be.enabled')
+  })
 })
