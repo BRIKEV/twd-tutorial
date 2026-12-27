@@ -1,3 +1,6 @@
 import { useAcmeAuth } from './acme-auth'
 
-export const useAuth = () => useAcmeAuth()
+const useAuth = () => useAcmeAuth()
+
+// An object, so that the tests can replace useAuth. A named export cannot be replaced.
+export default { useAuth }

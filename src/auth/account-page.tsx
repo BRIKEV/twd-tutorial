@@ -1,7 +1,7 @@
-import { useAuth } from './use-auth'
+import auth from './use-auth'
 
 export function AccountPage() {
-  const { user, loginWithRedirect, logout } = useAuth()
+  const { user, loginWithRedirect, logout } = auth.useAuth()
 
   if (!user) {
     return (
