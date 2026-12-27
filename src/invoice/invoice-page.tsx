@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { MockedComponent } from 'twd-js/ui'
 
 import { PdfViewer } from './pdf-viewer'
 
@@ -22,7 +23,9 @@ export function InvoicePage() {
           This invoice cannot be shown. <a href={INVOICE_URL}>Download it</a> instead.
         </p>
       ) : (
-        <PdfViewer url={INVOICE_URL} onLoad={setPages} onError={() => setBroken(true)} />
+        <MockedComponent name="PdfViewer">
+          <PdfViewer url={INVOICE_URL} onLoad={setPages} onError={() => setBroken(true)} />
+        </MockedComponent>
       )}
     </>
   )
