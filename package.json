@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "test:ci": "CI=true twd-cli run",
     "coverage": "nyc report --reporter=text",
-    "coverage:html": "nyc report --reporter=html"
+    "coverage:html": "nyc report --reporter=html",
+    "test:memory": "twd-cli run --memory"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438",

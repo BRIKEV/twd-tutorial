@@ -1,5 +1,6 @@
 {
   "url": "http://localhost:5173",
   "webServer": { "command": "npm run dev" },
-  "warmup": true
+  "warmup": true,
+  "chunkSize": 5
 }

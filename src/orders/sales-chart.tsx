@@ -28,6 +28,7 @@ export function SalesChart({ product }: { product: string }) {
 
     draw()
     window.addEventListener('resize', draw)
+    return () => window.removeEventListener('resize', draw)
   }, [product])
 
   return (
