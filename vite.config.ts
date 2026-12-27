@@ -9,8 +9,7 @@ export default defineConfig({
       testFilePattern: '/src/**/*.twd.test.{ts,tsx}',
       search: true,
       pace: true,
-      // Turned on in the API mocking lesson.
-      serviceWorker: false,
+      mockRules: true,
     }),
   ],
   server: {

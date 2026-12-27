@@ -1,4 +1,4 @@
 {
   "url": "http://localhost:5173",
-  "webServer": { "command": "npm run serve:dev" }
+  "webServer": { "command": "npm run dev" }
 }
