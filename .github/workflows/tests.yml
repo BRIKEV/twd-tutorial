@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Seconds, before any browser starts. It includes the twd-lint rules.
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      # Installs Chrome, starts the app, runs the tests and uploads the report.
+      - name: Run TWD tests
+        uses: BRIKEV/twd-cli/.github/actions/run@v1.16.0
+
+      - name: Show the coverage
+        run: npm run coverage
