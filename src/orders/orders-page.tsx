@@ -43,6 +43,7 @@ export function OrdersPage() {
           </select>
         </label>
         <button type="submit">Search</button>
+        {query && <Link to="/orders">Clear filters</Link>}
       </form>
 
       {loading && <p role="status">Loading orders…</p>}
