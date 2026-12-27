@@ -79,4 +79,38 @@ describe('Orders list', () => {
     twd.should(await screenDom.findByText('Loading orders…'), 'be.visible')
     twd.should(await screenDom.findByRole('row', { name: /Ada Lovelace/ }), 'be.visible')
   })
+
+  it('filters by status', async () => {
+    await mockOrders([adaOrder, graceOrder])
+    await twd.visit('/orders')
+    await screenDom.findByRole('row', { name: /Ada Lovelace/ })
+
+    await twd.mockRequest('getOrders', {
+      method: 'GET',
+      url: '/api/orders?status=paid',
+      response: [graceOrder],
+    })
+    await userEvent.selectOptions(await screenDom.findByLabelText('Status'), 'paid')
+    await userEvent.click(await screenDom.findByRole('button', { name: 'Search' }))
+    await twd.waitForRequest('getOrders')
+
+    await twd.waitFor(() => {
+      expect(screenDom.queryByRole('row', { name: /Ada Lovelace/ })).to.equal(null)
+    })
+    twd.should(await screenDom.findByRole('row', { name: /Grace Hopper/ }), 'be.visible')
+    await twd.url().should('contain.url', '/orders?status=paid')
+  })
+
+  it('reads the filters from the URL', async () => {
+    await twd.mockRequest('getOrders', {
+      method: 'GET',
+      url: '/api/orders?q=grace&status=paid',
+      response: [graceOrder],
+    })
+    await twd.visit('/orders?q=grace&status=paid')
+
+    twd.should(await screenDom.findByRole('row', { name: /Grace Hopper/ }), 'be.visible')
+    twd.should(await screenDom.findByLabelText('Search orders'), 'have.value', 'grace')
+    twd.should(await screenDom.findByLabelText('Status'), 'have.value', 'paid')
+  })
 })
