@@ -1,0 +1,54 @@
+name: Check every lesson
+
+# For maintainers: makes sure that the code of each tag still works.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Not in forks.
+    if: github.repository == 'BRIKEV/twd-tutorial'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tag:
+          - 01-install
+          - 02-first-test
+          - 03-headless
+          - 04-api-mocking
+          - 05-linting
+          - 06-coverage
+          - 07-ci
+          - 08-record-pr
+          - 09-module-mocking
+          - 10-component-mocking
+          - 11-memory
+          - 12-ai
+          - finished
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.tag }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      # The lesson before 04-api-mocking adds twd-cli.
+      - name: Run the TWD tests
+        if: ${{ !contains(fromJSON('["01-install", "02-first-test", "03-headless"]'), matrix.tag) }}
+        run: |
+          npx puppeteer browsers install chrome
+          npm run test:ci

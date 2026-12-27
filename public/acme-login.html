@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acme login</title>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-content: center; min-height: 90vh; gap: 12px; }
+      button { font: inherit; padding: 10px 16px; }
+    </style>
+  </head>
+  <body>
+    <h1>Acme login</h1>
+    <p>A pretend login page. Pick who you are.</p>
+    <button data-name="Ada" data-role="admin">Ada, admin</button>
+    <button data-name="Grace" data-role="member">Grace, member</button>
+    <script>
+      for (const button of document.querySelectorAll('button')) {
+        button.addEventListener('click', () => {
+          const { name, role } = button.dataset
+          const user = { name, role, email: `${name.toLowerCase()}@example.com` }
+          localStorage.setItem('acme-session', JSON.stringify(user))
+          location.assign('/account')
+        })
+      }
+    </script>
+  </body>
+</html>
