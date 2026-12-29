@@ -113,4 +113,21 @@ describe('Orders list', () => {
     twd.should(await screenDom.findByLabelText('Search orders'), 'have.value', 'grace')
     twd.should(await screenDom.findByLabelText('Status'), 'have.value', 'paid')
   })
+
+  it('clears the filters', async () => {
+    await twd.mockRequest('getOrders', {
+      method: 'GET',
+      url: '/api/orders?q=grace',
+      response: [graceOrder],
+    })
+    await twd.visit('/orders?q=grace')
+    await screenDom.findByRole('row', { name: /Grace Hopper/ })
+
+    await mockOrders([adaOrder, graceOrder])
+    await userEvent.click(await screenDom.findByRole('link', { name: 'Clear filters' }))
+
+    twd.should(await screenDom.findByRole('row', { name: /Ada Lovelace/ }), 'be.visible')
+    twd.should(await screenDom.findByLabelText('Search orders'), 'have.value', '')
+    expect(screenDom.queryByRole('link', { name: 'Clear filters' })).to.equal(null)
+  })
 })
